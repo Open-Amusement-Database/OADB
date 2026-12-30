@@ -1,5 +1,7 @@
 # RCDB citation audit · 29 December 2026
 
+**[Round 5](round-5.md)** left 16 RCDB-only records and 105 individual source lists. Six of the 18 history entries gaining evidence have conflicting dates. The [fifth-round ledger](round-5.tsv) gives the support and limitations of each citation.
+
 **[Round 4](round-4.md)** on 30 December left 19 RCDB-only records and 126 individual source lists. The [fourth-round ledger](round-4.tsv) covers the evidence added and the outstanding lists.
 
 **[Round 3](round-3.md)** reduced the remaining RCDB-only records to 20 and individual lists to 141. See the [third-round ledger](round-3.tsv) for current gaps in that snapshot. The figures below and [original ledger](audit.tsv) cover rounds 1 and 2.
