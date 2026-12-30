@@ -1,5 +1,7 @@
 # RCDB citation audit · 29 December 2026
 
+**[Round 6](round-6.md)** left 14 RCDB-only records and 98 individual source lists. Two records gained limited historical accounts. Another 29 events on flagged records gained their first direct citations. The [sixth-round ledger](round-6.tsv) identifies the remaining gaps and the limits of each addition.
+
 **[Round 5](round-5.md)** left 16 RCDB-only records and 105 individual source lists. Six of the 18 history entries gaining evidence have conflicting dates. The [fifth-round ledger](round-5.tsv) gives the support and limitations of each citation.
 
 **[Round 4](round-4.md)** on 30 December left 19 RCDB-only records and 126 individual source lists. The [fourth-round ledger](round-4.tsv) covers the evidence added and the outstanding lists.
