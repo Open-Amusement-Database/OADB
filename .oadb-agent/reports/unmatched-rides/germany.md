@@ -2,6 +2,9 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Euro Jet](https://kulturgut-volksfest.de/enzyklopaedie/schwarzkopf/) | Simon-Juda-Markt, Euskirchen, and Allerheiligenkirmes, Soest | Ramus traces the Schoeneseifen Jet Star from autumn 1970 to trade-in after Soest in 1975. Check serial numbers against the 1972 date given for the [La Palmyre ride](../../../src/content/attractions/la-palmyre-jet-star.json) before joining the histories. |
+| [Jet Star 2 prototype](https://kulturgut-volksfest.de/enzyklopaedie/schwarzkopf/) | Walter Rick of Hannover, travelling | Ramus identifies the buyer of the 1970 model with self-powered spiral ascent. Seek the first fair booking and sale history. |
+| [Doppel-Looping](https://kulturgut-volksfest.de/enzyklopaedie/schwarzkopf/) | Pützchens Markt, Bonn, and Oktoberfest, Munich | Ramus places Rudolf Barth’s 632 m Schwarzkopf ride in Bonn in 1979 and Munich in 1980. Trace ownership separately from the later Robrahn & Bruch and Playcenter rides. |
 | Flying Turns, [University of Sheffield · John Norman Bartlett](https://archives.shef.ac.uk/agents/people/531) | Berlin, 1936 Olympics | Check fairground permits and photographs for a Bartlett bobsled ride and its operator. The archive reports a move from Brussels, then to [Bakken](../../../src/content/attractions/fyns-tivoli-rutchebanen.json). Verify which concession travelled. |
 | [Ferris wheel at Leipzig Christmas Market](https://www.medienservice.sachsen.de/medien/news/1101862) | Augustusplatz, Leipzig, 12 December 2026 | Saxony police document an evacuation and the suspension of service for the evening. Find the fair concession or operator to identify the wheel. |
 | [Africa Queen](https://www.intamin.com/project/africa-queen/) | ZOOM Erlebniswelt, Gelsenkirchen | [Intamin Slow Boat Ride / Tow Boat Ride](../../../src/content/rideModels/intamin-tow-boat-ride.json) |
