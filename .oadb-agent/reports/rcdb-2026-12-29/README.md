@@ -1,5 +1,7 @@
 # RCDB citation audit · 29 December 2026
 
+**[Round 9](round-9.md)** left 12 RCDB-only records and 85 individual source lists. A visitor recalled City Jet in storage at Wichita, Keller’s advertised Sea Serpent in Savannah and a 2001 film showed a possible match for MGM’s coaster. The [ninth-round ledger](round-9.tsv) records the support and remaining uncertainties.
+
 **[Round 8](round-8.md)** left 12 RCDB-only records and 88 individual source lists. A 1968 map names the Cascade coaster, a 1906 report supports Dorney’s 1905 season and two estimates concern the same disputed Dreamworld rebuild. The [eighth-round ledger](round-8.tsv) identifies each addition and the outstanding gaps.
 
 **[Round 7](round-7.md)** left 13 RCDB-only records and 92 individual source lists. Six lists gained evidence with limits, and 22 history events gained their first direct citations. The [seventh-round ledger](round-7.tsv) links the evidence to each claim.
