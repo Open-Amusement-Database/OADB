@@ -1,5 +1,7 @@
 # Park news follow-up
 
+- **Beto Carrero World, second SpongeBob attraction.** [Intamin’s project announcement](https://www.intamin.com/2026/03/24/new-intamin-coaster-beto-carrero-world/) says the family coaster will intertwine with another attraction. Check the park’s site plan or an operator announcement for the second attraction’s name, type and opening target.
+
 - **Blitar Park, roller coaster and games area.** The [park manager’s 27 December interview](https://beritajatim.com/ada-aqua-playzone-hingga-bowling-simak-harga-tiket-blitar-park) describes preparations for a coaster and a pinball or bowling area. The [local ride guide](https://jelajahblitar.com/blitar-park/) already lists Dragon Coaster. Identify the proposed coaster and games area, and confirm their public opening dates.
 
 - **Stalen Monsters, Utrecht.** Watch the [museum’s current notice](https://www.spoorwegmuseum.nl/ontdek/nu-in-het-museum/stalen-monsters/) for reopening or a firm replacement decision. The [reported plans for 2027](https://www.rtvutrecht.nl/nieuws/4136620/spoorwegmuseum-wil-nieuwe-attractie-vanwege-storingen-publiekslieveling) concern planning only.
