@@ -1,5 +1,7 @@
 # RCDB citation audit · 29 December 2026
 
+**[Round 11](round-11.md)** reduced the number of RCDB-only records from five to four and individual RCDB-only lists from 77 to 63. A 2007 commercial and a 2011 school photograph show a swing-type coaster at Maharaja outside its recorded operating years. The [eleventh-round ledger](round-11.tsv) also covers a recovered Agartala slideshow, archived ride guides and contemporary evidence of Cedar Point’s 1952 Little Dipper.
+
 **[Round 10](round-10.md)** reduced the number of RCDB-only records from 12 to five and individual RCDB-only lists from 85 to 77. Archived park material, a Long Beach ticket and visitors’ accounts support seven records. The [tenth-round ledger](round-10.tsv) details the evidence. Go Gator’s location and the GRS Water Chute classification need review.
 
 **[Round 9](round-9.md)** left 12 RCDB-only records and 85 individual source lists. A visitor recalled City Jet in storage at Wichita, Keller’s advertised Sea Serpent in Savannah and a 2001 film showed a possible match for MGM’s coaster. The [ninth-round ledger](round-9.tsv) records the support and remaining uncertainties.
