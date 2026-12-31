@@ -1,0 +1,34 @@
+---
+import { attractionListType, defaultAttractionType } from "../lib/attractions";
+import { photoDisplay, type AttractionEntry, type ImageEntry } from "../lib/data";
+import { getOperationDetail } from "../lib/entity-display";
+import StatusBadge from "./StatusBadge.astro";
+import RideCard from "./RideCard.astro";
+
+type Props = {
+  rides: AttractionEntry[];
+  parkSlug: string;
+  imageById: Map<string, ImageEntry>;
+  current?: boolean;
+};
+const { rides, parkSlug, imageById, current } = Astro.props;
+---
+
+<div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+  {rides.map(({ data }) => {
+    const image = imageById.get(data.primaryImageId ?? data.imageIds?.[0] ?? "");
+    const type = attractionListType(data);
+    return (
+      <div data-ride-id={data.id} data-attraction-type={type} data-ride-region={data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
+        <RideCard
+          href={`/parks/${parkSlug}/${data.slug}`}
+          photo={image ? photoDisplay(image.data) : undefined}
+          name={data.name}
+          subtitle={data.status === "removed" || data.status === "defunct" ? getOperationDetail(data) : undefined}
+        >
+          {!current && <StatusBadge status={data.status} />}
+        </RideCard>
+      </div>
+    );
+  })}
+</div>

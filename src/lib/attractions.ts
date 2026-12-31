@@ -1,4 +1,5 @@
 import type { Attraction, AttractionType, RideModel, TrajectoryMetric, VehicleRestraintType } from "../content/schemas";
+import { eventListingIds } from "./events";
 
 export const attractionTypeLabels = {
   ride: "Ride",
@@ -44,6 +45,7 @@ export function featuredAttractionsForPark<T extends { data: Attraction }>(
 
   return [...attractions].sort(({ data: a }, { data: b }) =>
     Number(b.status === "operating") - Number(a.status === "operating") ||
+    Number(Boolean(eventListingIds(a)?.length)) - Number(Boolean(eventListingIds(b)?.length)) ||
     Number(Boolean(b.primaryImageId)) - Number(Boolean(a.primaryImageId)) ||
     sortAttractionsByName(a, b),
   ).slice(0, 6);

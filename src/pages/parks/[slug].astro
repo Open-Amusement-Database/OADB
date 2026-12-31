@@ -34,14 +34,10 @@ import { getCountryName } from "../../lib/countries";
 import { featuredAttractionsForPark, sortAttractionsByName } from "../../lib/attractions";
 import { eventListingIds, groupEventItems } from "../../lib/events";
 import { waterparksForPark } from "../../lib/waterparks";
-import { fallbackImages, getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
+import { fallbackImages, getParkListingPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
 
 export async function getStaticPaths() {
-  const [paths, eventPages] = await Promise.all([getParkAttractionPaths(), getEventPages()]);
-  return paths.map(({ params, props }) => ({
-    params,
-    props: { ...props, eventsForPark: eventPages.filter(({ event }) => event.data.parkIds.includes(props.park.data.id)) },
-  }));
+  return getParkListingPaths();
 }
 
 const { park, parkAttractions, eventsForPark } = Astro.props;

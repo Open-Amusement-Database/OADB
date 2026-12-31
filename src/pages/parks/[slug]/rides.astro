@@ -2,20 +2,19 @@
 import { pageCacheKey } from "../../../lib/prerender-cache";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AttractionTypeSelect from "../../../components/AttractionTypeSelect.astro";
-import { getOperationDetail } from "../../../lib/entity-display";
-import StatusBadge from "../../../components/StatusBadge.astro";
-import RideCard from "../../../components/RideCard.astro";
+import ParkAttractionGrid from "../../../components/ParkAttractionGrid.astro";
+import { eventListingIds, groupEventItems } from "../../../lib/events";
 import {
   attractionListType,
   defaultAttractionType,
   sortAttractionsByName,
   splitRidesByStatus,
 } from "../../../lib/attractions";
-import { getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../../lib/data";
+import { getParkListingPaths, getPublishedCollection } from "../../../lib/data";
 
 export async function getStaticPaths() {
   const [paths, images, regions] = await Promise.all([
-    getParkAttractionPaths(), getPublishedCollection("images"), getPublishedCollection("parkRegions"),
+    getParkListingPaths(), getPublishedCollection("images"), getPublishedCollection("parkRegions"),
   ]);
   const imageById = new Map(images.map(({ data }) => [data.id, [data.path, data.licenseId]]));
   return paths.map(({ params, props }) => ({
@@ -23,6 +22,7 @@ export async function getStaticPaths() {
     props,
     cacheKey: pageCacheKey(
       props.park.data.name,
+      props.eventsForPark.map(({ event: { data }, href }) => [data.id, data.name, data.runs, href]),
       props.parkAttractions.map(({ data }) => [
         data, imageById.get(data.primaryImageId ?? data.imageIds?.[0] ?? ""),
       ]),
@@ -31,7 +31,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const { park, parkAttractions } = Astro.props;
+const { park, parkAttractions, eventsForPark } = Astro.props;
 const [images, regions] = await Promise.all([
   getPublishedCollection("images"),
   getPublishedCollection("parkRegions"),
@@ -58,11 +58,14 @@ const areaOptionGroups = [
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 parkAttractions.sort((left, right) => sortAttractionsByName(left.data, right.data));
 
-const { current, sections } = splitRidesByStatus(parkAttractions);
+const { regular, byEvent } = groupEventItems(parkAttractions, eventsForPark, ({ data }) => eventListingIds(data));
+const { current, sections } = splitRidesByStatus(regular);
 const currentRides = current.filter(({ data }) => !data.seasonal);
 const defaultCount = (entries: typeof parkAttractions) =>
   entries.filter(({ data }) => attractionListType(data) === defaultAttractionType).length;
 const currentCount = defaultCount(currentRides);
+const totalCount = defaultCount(parkAttractions);
+const eventCount = totalCount - defaultCount(regular);
 const rideSections = [
   {
     id: "seasonal-rides",
@@ -81,15 +84,15 @@ const rideSections = [
         <h1 id="rides-heading" class="text-3xl font-bold sm:text-4xl">Attractions</h1>
         <p class="meta-text mt-2">Attractions recorded at {park.data.name}.</p>
       </div>
-      <p id="rides-count" class="meta-text" aria-live="polite">{defaultCount(parkAttractions)} attractions</p>
+      <p id="rides-count" class="meta-text" aria-live="polite">{totalCount} attractions</p>
     </div>
 
     <form method="get" class="mt-6 flex flex-wrap items-center gap-3">
       <AttractionTypeSelect />
       {parkRegions.length > 0 && (
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
           <label for="region">Park area</label>
-          <select id="region" name="region" class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
+          <select id="region" name="region" class="max-w-full rounded border border-slate-700 bg-slate-900 px-3 py-2">
             <option value="">All areas</option>
             {areaOptionGroups.filter(({ options }) => options.length > 0).map(({ label, options }) => (
               <optgroup label={label}>
@@ -109,25 +112,25 @@ const rideSections = [
     <p id="clear-region" class="mt-2" hidden><a href={`/parks/${park.data.slug}/rides`}>Clear park area</a></p>
     <noscript><p class="meta-text mt-3">Enable JavaScript to change the attraction filters.</p></noscript>
 
-    <div data-ride-section="current">
-      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4" hidden={currentCount === 0}>
-        {currentRides.map((attraction) => {
-          const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
-          const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
-          const type = attractionListType(attraction.data);
+    <p id="no-rides" class="meta-text mt-8" hidden={totalCount > 0}>No attractions match these filters.</p>
+    <div data-ride-section="current" hidden={currentCount === 0}>
+      <ParkAttractionGrid rides={currentRides} parkSlug={park.data.slug} imageById={imageById} current />
+    </div>
+
+    {byEvent.length > 0 && (
+      <details data-ride-section="event-rides" class="mt-12 border-t border-slate-800/80 pt-8" hidden={eventCount === 0}>
+        <summary class="cursor-pointer text-2xl font-semibold">Event attractions (<span data-section-count>{eventCount}</span>)</summary>
+        {byEvent.map(({ name, href, items }) => {
+          const count = defaultCount(items);
           return (
-            <div data-attraction-type={type} data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
-              <RideCard
-                href={`/parks/${park.data.slug}/${attraction.data.slug}`}
-                photo={attractionImage ? photoDisplay(attractionImage.data) : undefined}
-                name={attraction.data.name}
-              />
-            </div>
+            <section data-ride-event class="mt-6" aria-label={name} hidden={count === 0}>
+              <h2 class="text-xl font-semibold"><a href={href}>{name}</a> (<span data-event-count>{count}</span>)</h2>
+              <ParkAttractionGrid rides={items} parkSlug={park.data.slug} imageById={imageById} />
+            </section>
           );
         })}
-      </div>
-      <p id="no-current-rides" class="meta-text mt-8" hidden={currentCount > 0}>No currently operating attractions match these filters.</p>
-    </div>
+      </details>
+    )}
 
     {rideSections.map(({ id, title, rides }) => {
       if (rides.length === 0) return null;
@@ -138,25 +141,7 @@ const rideSections = [
             <h2 id={id} class="text-2xl font-semibold">{title}</h2>
             <p data-section-count class="meta-text">{count} attractions</p>
           </div>
-          <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-            {rides.map((attraction) => {
-              const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
-              const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
-              const type = attractionListType(attraction.data);
-              return (
-                <div data-attraction-type={type} data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
-                  <RideCard
-                    href={`/parks/${park.data.slug}/${attraction.data.slug}`}
-                    photo={attractionImage ? photoDisplay(attractionImage.data) : undefined}
-                    name={attraction.data.name}
-                    subtitle={id === "removed-rides" ? getOperationDetail(attraction.data) : undefined}
-                  >
-                    <StatusBadge status={attraction.data.status} />
-                  </RideCard>
-                </div>
-              );
-            })}
-          </div>
+          <ParkAttractionGrid rides={rides} parkSlug={park.data.slug} imageById={imageById} />
         </section>
       );
     })}
@@ -207,21 +192,30 @@ const rideSections = [
 
   let total = 0;
   for (const section of list.querySelectorAll<HTMLElement>("[data-ride-section]")) {
-    let count = 0;
+    // A ride may appear in several programmes, but counts once for the park.
+    const matches = new Set<string>();
     for (const card of section.querySelectorAll<HTMLElement>("[data-attraction-type]")) {
       const matchesType = typeSelect.value === "all" || card.dataset.attractionType === typeSelect.value;
       const matchesRegion = !regionId || includedIds.has(card.dataset.rideRegion!);
       card.hidden = !matchesType || !matchesRegion;
-      if (!card.hidden) count++;
+      if (!card.hidden) matches.add(card.dataset.rideId!);
     }
+    const count = matches.size;
     total += count;
-    if (section.dataset.rideSection === "current") {
-      section.querySelector<HTMLElement>("#no-current-rides")!.hidden = count > 0;
-      section.querySelector<HTMLElement>(".grid")!.hidden = count === 0;
+    section.hidden = count === 0;
+    if (section.dataset.rideSection === "current") continue;
+    if (section instanceof HTMLDetailsElement) {
+      section.open = !!regionId && count > 0;
+      section.querySelector("[data-section-count]")!.textContent = String(count);
+      for (const group of section.querySelectorAll<HTMLElement>("[data-ride-event]")) {
+        const size = group.querySelectorAll("[data-ride-id]:not([hidden])").length;
+        group.hidden = size === 0;
+        group.querySelector("[data-event-count]")!.textContent = String(size);
+      }
     } else {
-      section.hidden = count === 0;
       section.querySelector("[data-section-count]")!.textContent = `${count} attractions`;
     }
   }
+  list.querySelector<HTMLElement>("#no-rides")!.hidden = total > 0;
   list.querySelector("#rides-count")!.textContent = `${total} attractions`;
 </script>

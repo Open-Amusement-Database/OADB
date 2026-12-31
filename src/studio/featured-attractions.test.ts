@@ -31,6 +31,12 @@ describe("featured attractions", () => {
     expect(featuredAttractionsForPark(entries, ["d", "unpublished", "a"])).toEqual([ride, closed]);
   });
 
+  it("prefers regular attractions in automatic picks but honours explicit event picks", () => {
+    const winter = attraction("a", { seasonal: true, eventIds: ["winter"], primaryImageId: "photo" });
+    expect(featuredAttractionsForPark([winter, plain])).toEqual([plain, winter]);
+    expect(featuredAttractionsForPark([winter, plain], ["a"])).toEqual([winter]);
+  });
+
   it("falls back to six, sorting by operating status, primary image and name", () => {
     for (const ids of [undefined, [], ["unpublished"]]) {
       expect(featuredAttractionsForPark(entries, ids)).toEqual([exhibit, ride, plain, closed]);

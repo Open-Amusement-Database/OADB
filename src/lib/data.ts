@@ -188,6 +188,14 @@ export async function getParkAttractionPaths() {
   }));
 }
 
+export async function getParkListingPaths() {
+  const [paths, eventPages] = await Promise.all([getParkAttractionPaths(), getEventPages()]);
+  return paths.map(({ params, props }) => ({
+    params,
+    props: { ...props, eventsForPark: eventPages.filter(({ event }) => event.data.parkIds.includes(props.park.data.id)) },
+  }));
+}
+
 export async function listAttractionsForPark(parkId: string) {
   return (await listAttractionInstallations()).filter(({ data }) => data.parkId === parkId);
 }
