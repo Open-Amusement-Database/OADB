@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EventRun } from "../content/schemas";
-import { appearanceMatchesEdition, editionParticipants, eventDateRange, eventEditionSummary, newestEventRuns, unassignedParticipants, type EventParticipant } from "./events";
+import { appearanceMatchesEdition, editionParticipants, eventDateRange, eventEditionSummary, isPastEvent, newestEventRuns, unassignedParticipants, type EventParticipant } from "./events";
 
 const edition: EventRun = {
   label: "2026–2027", startDate: "2026-11-28", endDate: "2027-01-17",
@@ -11,6 +11,19 @@ describe("event edition summaries", () => {
   const today = "2026-11-24";
   const run = (startDate?: string, endDate?: string): EventRun => ({
     label: "Edition", status: "confirmed", sources: [{ name: "Programme" }], startDate, endDate,
+  });
+
+  it("keeps off-season and undated events visible while separating past programmes", () => {
+    expect(isPastEvent({ recurrence: "annual", runs: [run("2026-07", "2026-08")] }, today)).toBe(false);
+    expect(isPastEvent({ recurrence: "oneOff", runs: [run("2026-07", "2026-08")] }, today)).toBe(true);
+    expect(isPastEvent({ recurrence: "oneOff", runs: [run("2026-07", "2026-11")] }, today)).toBe(false);
+    expect(isPastEvent({ runs: [run("2024-11-23")] }, today)).toBe(true);
+    expect(isPastEvent({ runs: [run("2024-11")] }, today)).toBe(false);
+    expect(isPastEvent({ runs: [run("2000"), run()] }, today)).toBe(false);
+    expect(isPastEvent({}, today)).toBe(false);
+    expect(isPastEvent({ finalEditionYear: 2025 }, today)).toBe(true);
+    expect(isPastEvent({ finalEditionYear: 2026, runs: [run("2026-01", "2026-03")] }, today)).toBe(true);
+    expect(isPastEvent({ finalEditionYear: 2027, runs: [edition] }, today)).toBe(false);
   });
 
   it("counts recorded annual editions across gaps without inventing missing editions", () => {

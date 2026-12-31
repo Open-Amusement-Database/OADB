@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { eventDateRange, eventEditionSummary, newestEventRuns } from "../lib/events";
+import { eventDateRange, eventEditionSummary, isPastEvent, newestEventRuns } from "../lib/events";
 
 type Props = { events: { event: CollectionEntry<"events">; href: string }[] };
 const events = Astro.props.events.map(({ event: { data: event }, href }) => ({
@@ -12,6 +12,10 @@ const events = Astro.props.events.map(({ event: { data: event }, href }) => ({
     .localeCompare(latestA?.startDate ?? latestA?.endDate ?? "") ||
     a.event.name.localeCompare(b.event.name, "en");
 });
+const today = new Date().toISOString().slice(0, 10);
+const { recent = [], past = [] } = Object.groupBy(events, ({ event }) =>
+  isPastEvent(event, today) ? "past" : "recent",
+);
 ---
 
 {events.length ? (
@@ -23,38 +27,50 @@ const events = Astro.props.events.map(({ event: { data: event }, href }) => ({
         <option value="alphabetic">Alphabetic</option>
       </select>
     </label>
-    <ul class="grid gap-4 sm:grid-cols-2">
-      {events.map(({ event, editions, href }) => {
-        const latest = editions[0];
-        return (
-          <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
-            <h3 class="text-lg font-semibold"><a href={href}>{event.name}</a></h3>
-            <p class="meta-text mt-1">{eventEditionSummary(event)}</p>
-            {latest ? <>
-              <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>
-              <p class="mt-1">{eventDateRange(latest)}</p>
-              <p class="meta-text mt-1">{latest.status === "announced" ? "Announced edition" : "Confirmed edition"}</p>
-            </> : <p class="meta-text mt-2">No edition dates recorded yet.</p>}
-            {event.description && <p class="mt-3 text-sm text-slate-300">{event.description}</p>}
-          </li>
-        );
-      })}
-    </ul>
+    {[recent, past].map((group) => {
+      if (!group.length) return null;
+      const Container = group === past ? "details" : "div";
+      return (
+        <Container class="mt-6">
+          {group === past && <summary class="mb-4 cursor-pointer text-lg font-semibold">Past events ({past.length})</summary>}
+          <ul class="grid gap-4 sm:grid-cols-2">
+            {group.map(({ event, editions, href }) => {
+              const latest = editions[0];
+              return (
+                <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
+                  <h3 class="text-lg font-semibold"><a href={href}>{event.name}</a></h3>
+                  <p class="meta-text mt-1">{eventEditionSummary(event)}</p>
+                  {latest ? <>
+                    <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>
+                    <p class="mt-1">{eventDateRange(latest)}</p>
+                    <p class="meta-text mt-1">{latest.status === "announced" ? "Announced edition" : "Confirmed edition"}</p>
+                  </> : <p class="meta-text mt-2">No edition dates recorded yet.</p>}
+                  {event.description && <p class="mt-3 text-sm text-slate-300">{event.description}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      );
+    })}
   </div>
 ) : <p class="meta-text">No events recorded yet.</p>}
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-event-list]").forEach((root) => {
     const select = root.querySelector("select")!;
-    const list = root.querySelector("ul")!;
-    const recentOrder = Array.from(list.children);
+    const lists = Array.from(root.querySelectorAll("ul"), (list) => ({
+      list, recentOrder: Array.from(list.children),
+    }));
     select.addEventListener("change", () => {
-      const ordered = select.value === "alphabetic"
-        ? [...recentOrder].sort((a, b) =>
-          (a.querySelector("h3")?.textContent ?? "").localeCompare(b.querySelector("h3")?.textContent ?? "", "en"),
-        )
-        : recentOrder;
-      list.replaceChildren(...ordered);
+      for (const { list, recentOrder } of lists) {
+        const ordered = select.value === "alphabetic"
+          ? [...recentOrder].sort((a, b) =>
+            (a.querySelector("h3")?.textContent ?? "").localeCompare(b.querySelector("h3")?.textContent ?? "", "en"),
+          )
+          : recentOrder;
+        list.replaceChildren(...ordered);
+      }
     });
   });
 </script>

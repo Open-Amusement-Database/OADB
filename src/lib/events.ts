@@ -22,8 +22,29 @@ function dateBounds(date: string) {
   return { first: `${date}-01`, last: `${date}-${lastDay}` };
 }
 
+type EventTiming = Pick<ParkEvent, "runs" | "recurrence" | "finalEditionYear">;
+
+function olderThanTwoYears(date: string, today: string) {
+  return dateBounds(date).last < `${Number(today.slice(0, 4)) - 2}${today.slice(4)}`;
+}
+
+// Keep recurring events visible between seasons. A past listing doesn't imply cancellation.
+export function isPastEvent(event: EventTiming, today: string) {
+  const { runs = [], finalEditionYear } = event;
+  if (finalEditionYear !== undefined && finalEditionYear !== Number(today.slice(0, 4))) {
+    return finalEditionYear < Number(today.slice(0, 4));
+  }
+  return runs.length > 0 && runs.every(({ startDate, endDate }) => {
+    if (endDate && (event.recurrence === "oneOff" || finalEditionYear !== undefined)) {
+      return dateBounds(endDate).last < today;
+    }
+    const last = endDate ?? startDate;
+    return !!last && olderThanTwoYears(last, today);
+  });
+}
+
 export function eventEditionSummary(
-  event: Pick<ParkEvent, "runs" | "recurrence" | "finalEditionYear">,
+  event: EventTiming,
   today = new Date().toISOString().slice(0, 10),
 ) {
   const runs = event.runs ?? [];
@@ -41,8 +62,7 @@ export function eventEditionSummary(
     ? `${count} · final edition ${event.finalEditionYear}` : count;
   const firstYear = runs.map((run) => run.startDate!.slice(0, 4)).sort()[0];
   const latestDate = runs.map((run) => run.endDate ?? run.startDate!).sort().at(-1)!;
-  const cutoff = `${Number(today.slice(0, 4)) - 2}${today.slice(4)}`;
-  const ended = event.finalEditionYear !== undefined || dateBounds(latestDate).last < cutoff;
+  const ended = event.finalEditionYear !== undefined || olderThanTwoYears(latestDate, today);
   return ended
     ? `${count} between ${firstYear} and ${event.finalEditionYear ?? latestDate.slice(0, 4)}`
     : `${count} since ${firstYear}`;
