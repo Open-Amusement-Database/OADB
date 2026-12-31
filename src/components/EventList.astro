@@ -1,17 +1,8 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { eventDateRange, eventEditionSummary, isPastEvent, newestEventRuns } from "../lib/events";
+import { eventDateRange, eventEditionSummary, eventsByLatestEdition, isPastEvent, type ParkEventLink } from "../lib/events";
 
-type Props = { events: { event: CollectionEntry<"events">; href: string }[] };
-const events = Astro.props.events.map(({ event: { data: event }, href }) => ({
-  event, href, editions: newestEventRuns(event.runs ?? []),
-})).sort((a, b) => {
-  const latestA = a.editions[0];
-  const latestB = b.editions[0];
-  return (latestB?.startDate ?? latestB?.endDate ?? "")
-    .localeCompare(latestA?.startDate ?? latestA?.endDate ?? "") ||
-    a.event.name.localeCompare(b.event.name, "en");
-});
+type Props = { events: ParkEventLink[] };
+const events = eventsByLatestEdition(Astro.props.events);
 const today = new Date().toISOString().slice(0, 10);
 const { recent = [], past = [] } = Object.groupBy(events, ({ event }) =>
   isPastEvent(event, today) ? "past" : "recent",
@@ -34,8 +25,7 @@ const { recent = [], past = [] } = Object.groupBy(events, ({ event }) =>
         <Container class="mt-6">
           {group === past && <summary class="mb-4 cursor-pointer text-lg font-semibold">Past events ({past.length})</summary>}
           <ul class="grid gap-4 sm:grid-cols-2">
-            {group.map(({ event, editions, href }) => {
-              const latest = editions[0];
+            {group.map(({ event, latest, href }) => {
               return (
                 <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
                   <h3 class="text-lg font-semibold"><a href={href}>{event.name}</a></h3>

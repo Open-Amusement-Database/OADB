@@ -106,3 +106,39 @@ export function unassignedParticipants(participants: EventParticipant[], edition
     return !participant.runs.length || runs.length ? [{ ...participant, runs }] : [];
   });
 }
+
+export type ParkEventLink = {
+  event: { data: Pick<ParkEvent, "id" | "name" | "runs" | "recurrence" | "finalEditionYear" | "description"> };
+  href: string;
+};
+
+export function eventsByLatestEdition(events: ParkEventLink[]) {
+  return events.map(({ event: { data: event }, href }) => ({
+    event, href, latest: newestEventRuns(event.runs ?? [])[0],
+  })).sort((a, b) =>
+    (b.latest?.startDate ?? b.latest?.endDate ?? "").localeCompare(a.latest?.startDate ?? a.latest?.endDate ?? "") ||
+    a.event.name.localeCompare(b.event.name, "en"),
+  );
+}
+
+// Group only entries fully accounted for by public events. A production can return for
+// many editions or appear at several events, but counts once in the park total.
+export function groupEventItems<T>(
+  items: T[],
+  events: ParkEventLink[],
+  eventIds: (item: T) => (string | undefined)[] | undefined,
+) {
+  const groups = new Map(eventsByLatestEdition(events).map(({ event, href }) => [
+    event.id, { id: event.id, name: event.name, href, items: [] as T[] },
+  ]));
+  const regular = items.filter((item) => {
+    const ids = eventIds(item);
+    if (!ids?.length) return true;
+    const matches = Array.from(new Set(ids), (id) => id ? groups.get(id) : undefined);
+    if (matches.some((group) => !group)) return true;
+    for (const group of matches) group!.items.push(item);
+    return false;
+  });
+  const byEvent = [...groups.values()].filter((group) => group.items.length);
+  return { regular, byEvent, count: items.length - regular.length };
+}

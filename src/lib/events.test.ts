@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EventRun } from "../content/schemas";
-import { appearanceMatchesEdition, editionParticipants, eventDateRange, eventEditionSummary, isPastEvent, newestEventRuns, unassignedParticipants, type EventParticipant } from "./events";
+import { appearanceMatchesEdition, editionParticipants, eventDateRange, eventEditionSummary, groupEventItems, isPastEvent, newestEventRuns, unassignedParticipants, type EventParticipant } from "./events";
 
 const edition: EventRun = {
   label: "2026–2027", startDate: "2026-11-28", endDate: "2027-01-17",
@@ -131,4 +131,22 @@ describe("event editions", () => {
     expect(unmatched[0].runs).toEqual([undated]);
     expect(participants).toEqual(original);
   });
+});
+
+it("groups only event-exclusive shows, once per public event and once in the total", () => {
+  const events = ["summer", "winter"].map((id) => ({
+    event: { data: { id, name: id } }, href: `/events/${id}`,
+  }));
+  const items = [
+    { name: "Seasonal" },
+    { name: "Mixed", runs: [{ eventId: "summer" }, {}] },
+    { name: "Unpublished", runs: [{ eventId: "draft" }] },
+    { name: "Returning", runs: [{ eventId: "winter" }, { eventId: "summer" }, { eventId: "winter" }] },
+  ];
+  const result = groupEventItems(items, events, (item) => item.runs?.map((run) => run.eventId));
+  expect(result.regular).toEqual(items.slice(0, 3));
+  expect(result.count).toBe(1);
+  expect(result.byEvent.map(({ href, items }) => [href, items])).toEqual([
+    ["/events/summer", [items[3]]], ["/events/winter", [items[3]]],
+  ]);
 });

@@ -365,7 +365,7 @@ const historyItems = [
   <section id="shows-panel" aria-labelledby="shows-heading" class="content-section">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows &amp; Entertainment</h2>
     {showsForPark.length > 0 ? (
-      <ShowList shows={showsForPark} parkSlug={park.data.slug} timezone={park.data.timezone} />
+      <ShowList shows={showsForPark} events={eventsForPark} parkSlug={park.data.slug} timezone={park.data.timezone} />
     ) : (
       <p class="meta-text">No shows or entertainment recorded yet.</p>
     )}
