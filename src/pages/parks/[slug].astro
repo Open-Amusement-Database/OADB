@@ -32,6 +32,7 @@ import { getOperationDetail, getParkDisplayName, getParkLocationLabel } from "..
 import StatusBadge from "../../components/StatusBadge.astro";
 import { getCountryName } from "../../lib/countries";
 import { featuredAttractionsForPark, sortAttractionsByName } from "../../lib/attractions";
+import { eventListingIds, groupEventItems } from "../../lib/events";
 import { waterparksForPark } from "../../lib/waterparks";
 import { fallbackImages, getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
 
@@ -70,11 +71,15 @@ const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
 const parkRegions = regions.filter(({ data }) => data.parkId === park.data.id)
   .map(({ data }) => data)
   .sort((a, b) => a.name.localeCompare(b.name, "en"));
-const regionIds = new Set(parkRegions.map(({ id }) => id));
-const regionsByParent = Map.groupBy(parkRegions, ({ enclosingParkRegionId: parent }) =>
-  parent && regionIds.has(parent) ? parent : undefined
-);
-const topRegions = regionsByParent.get(undefined) ?? [];
+const groupedRegions = groupEventItems(parkRegions, eventsForPark, eventListingIds);
+function regionTree(entries: typeof parkRegions) {
+  const ids = new Set(entries.map(({ id }) => id));
+  const regionsByParent = Map.groupBy(entries, ({ enclosingParkRegionId: parent }) =>
+    parent && ids.has(parent) ? parent : undefined
+  );
+  return { regions: regionsByParent.get(undefined) ?? [], regionsByParent };
+}
+const { regions: topRegions, regionsByParent } = regionTree(groupedRegions.regular);
 const regionGroups = [
   { title: "Regions", entries: topRegions.filter((region) => region.status !== "former") },
   { title: "Former regions", entries: topRegions.filter((region) => region.status === "former") },
@@ -359,6 +364,17 @@ const historyItems = [
           <ParkRegionTree regions={entries} regionsByParent={regionsByParent} parkSlug={park.data.slug} imageById={imageById} />
         </section>
       ))}
+      {groupedRegions.count > 0 && (
+        <details class="content-section">
+          <summary class="cursor-pointer text-xl font-semibold">Event regions ({groupedRegions.count})</summary>
+          {groupedRegions.byEvent.map(({ name, href, items }) => (
+            <section class="mt-5" aria-label={name}>
+              <h3 class="mb-3 font-semibold"><a href={href}>{name}</a> ({items.length})</h3>
+              <ParkRegionTree {...regionTree(items)} parkSlug={park.data.slug} imageById={imageById} />
+            </section>
+          ))}
+        </details>
+      )}
     </div>
   )}
 

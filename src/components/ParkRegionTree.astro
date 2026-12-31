@@ -23,7 +23,7 @@ const { regions, regionsByParent, parkSlug, imageById, nested } = Astro.props;
         <a class="relative flex min-h-11 items-center justify-between gap-3 py-2" href={`/parks/${parkSlug}/regions/${region.slug}`}>
           <span class="wrap-anywhere">
             <span class:list={[!nested && "font-semibold"]}>{region.name}</span>
-            {nested && region.status === "former" && <span class="meta-text"> · Former</span>}
+            {region.status === "former" && <span class="meta-text"> · Former</span>}
             {region.seasonal && <span class="meta-text"> · Seasonal</span>}
           </span>
           {photo && <Image src={photo.url} width={128} height={96} fit={photo.fit} alt=""

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EventRun } from "../content/schemas";
-import { appearanceMatchesEdition, editionParticipants, eventDateRange, eventEditionSummary, groupEventItems, isPastEvent, newestEventRuns, unassignedParticipants, type EventParticipant } from "./events";
+import { appearanceMatchesEdition, editionParticipants, eventDateRange, eventEditionSummary, eventListingIds, groupEventItems, isPastEvent, newestEventRuns, unassignedParticipants, type EventParticipant } from "./events";
 
 const edition: EventRun = {
   label: "2026–2027", startDate: "2026-11-28", endDate: "2027-01-17",
@@ -149,4 +149,15 @@ it("groups only event-exclusive shows, once per public event and once in the tot
   expect(result.byEvent.map(({ href, items }) => [href, items])).toEqual([
     ["/events/summer", [items[3]]], ["/events/winter", [items[3]]],
   ]);
+});
+
+it("distinguishes seasonal and former event entries from permanent hosts and unrelated seasonal rides", () => {
+  const eventIds = ["winter"];
+  const eventAppearances = [{ ...edition, eventId: "summer" }];
+  expect(eventListingIds({ seasonal: true, eventIds, eventAppearances })).toEqual(["winter", "summer"]);
+  expect(eventListingIds({ seasonal: true, eventAppearances })).toEqual(["summer"]);
+  expect(eventListingIds({ status: "removed", eventIds })).toEqual(["winter"]);
+  expect(eventListingIds({ status: "current", eventIds })).toBeUndefined();
+  expect(eventListingIds({ status: "operating", eventAppearances })).toBeUndefined();
+  expect(eventListingIds({ seasonal: true })).toBeUndefined();
 });

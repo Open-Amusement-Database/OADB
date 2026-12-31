@@ -1,4 +1,4 @@
-import type { EventRun, ParkEvent } from "../content/schemas";
+import type { Attraction, EventRun, ParkEvent, ParkRegion } from "../content/schemas";
 import { formatHistoryDate } from "./history-display";
 
 type RunDates = Pick<EventRun, "startDate" | "endDate">;
@@ -119,6 +119,17 @@ export function eventsByLatestEdition(events: ParkEventLink[]) {
     (b.latest?.startDate ?? b.latest?.endDate ?? "").localeCompare(a.latest?.startDate ?? a.latest?.endDate ?? "") ||
     a.event.name.localeCompare(b.event.name, "en"),
   );
+}
+
+// Permanent rides and areas can host an event. Some historical event attractions
+// have an explicit event link but no seasonal flag.
+export function eventListingIds({
+  seasonal, status, eventIds, eventAppearances,
+}: Pick<Attraction | ParkRegion, "seasonal" | "status" | "eventIds" | "eventAppearances">) {
+  const former = status === "removed" || status === "defunct" || status === "former";
+  if (!seasonal && !(former && eventIds?.length)) return;
+  if (!eventAppearances?.length) return eventIds;
+  return [...(eventIds ?? []), ...eventAppearances.map((run) => run.eventId)];
 }
 
 // Group only entries fully accounted for by public events. A production can return for
